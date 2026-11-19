@@ -5,6 +5,8 @@ on any page with twenty tabs open.
 
 For me, with too many tabs and a laptop that gets slow and hot.
 
+**Live:** https://zayd123455.github.io/heavy-tab-finder/
+
 ## What it does
 
 Click the icon, then **Scan**. Every open tab is measured and ranked by how much
@@ -33,3 +35,41 @@ an extension read the real CPU or memory of a tab the way its Task Manager does.
 2. Open `chrome://extensions` and turn on Developer mode
 3. Click Load unpacked and pick the folder that holds `manifest.json`
 4. Pin the extension, open a few tabs, click it and press Scan
+
+## Tests
+
+Run on 11/19 on a copy made the way Download ZIP makes it, unzipped and
+installed with Load unpacked, not on the folder I built in.
+
+| Test | What I did | What happened |
+|---|---|---|
+| Empty | Opened the popup | One line explaining it and a Scan button. No list. Passed |
+| Loading | Clicked Scan | "Measuring 4 tabs…", then "Measured 1 of 4 tabs…" counting up. Passed |
+| In use | Scan with example.com open | Example Domain, 1 MB, 22 elements, with Close. Total at the top. Passed |
+| A page it cannot run on | Scan with chrome://extensions open | Listed as "Chrome does not let extensions measure this page", not an error. Passed |
+| Sleeping tab | Put a Wikipedia tab to sleep, then Scan | "Asleep, using almost nothing". Passed |
+| Many tabs | Scan with 20 tabs open | 1.4 s the first time, 0.3 s the second. YouTube 53 MB, CNN 48 MB (flagged playing media), ESPN 44 MB at the top. Passed |
+| Close | Clicked Close on a row | The tab closed, 20 tabs to 19, and the row left the list. Passed |
+| Invalid input | Nothing to refuse: the only input is the Scan button | Not applicable |
+
+## User test
+
+<!-- who tried it, what they tried, where they got stuck, what I changed, and the commit -->
+
+## The required question
+
+**Pick one piece of AI output I did not accept as-is. What did it give me,
+what did I change, and how did I know it needed changing? Point at the commit.**
+
+The first working version (`ad88f66`) measured every tab and waited for all of
+them to answer before it showed anything. I loaded it in my own Chrome with 18
+tabs open, clicked Scan, and it sat there for a long time with nothing on
+screen. One tab still loading, or one Chrome had frozen in the background, held
+up the whole list, because by default Chrome waits until a page is idle before
+it runs the extension's code there.
+
+`b96ce9e` fixes it: the code runs in each tab straight away instead of waiting
+for idle, each tab gets 1.5 seconds, a tab that does not answer in time is
+listed as "Busy, didn't answer in time", and the popup counts up "Measured 12
+of 18 tabs…" while it works. I knew it was fixed when the same kind of scan, 20
+tabs, finished in 1.4 seconds.
