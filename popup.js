@@ -18,16 +18,28 @@ function probe() {
   };
 }
 
-async function measure(tab) {
-  if (tab.discarded) return { tab, kind: "asleep" };
-  try {
-    const [result] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: probe });
-    if (!result || !result.result) return { tab, kind: "blocked" };
-    return { tab, kind: "ok", ...result.result };
-  } catch (err) {
+// A tab that is still loading, or one Chrome has frozen in the background,
+// can take a long time to answer. Each tab gets this long, then it is listed
+// as busy, so one slow tab never holds up the whole list.
+const TAB_TIMEOUT_MS = 1500;
+let done = 0;
+
+async function measure(tab, total) {
+  if (tab.discarded) return finish({ tab, kind: "asleep" }, total);
+  const timeout = new Promise((resolve) => setTimeout(() => resolve({ tab, kind: "busy" }), TAB_TIMEOUT_MS));
+  const attempt = chrome.scripting
+    // injectImmediately: run now, instead of waiting for the page to be idle
+    .executeScript({ target: { tabId: tab.id }, func: probe, injectImmediately: true })
+    .then(([result]) => (result && result.result ? { tab, kind: "ok", ...result.result } : { tab, kind: "blocked" }))
     // chrome:// pages, the Web Store and the like refuse every extension.
-    return { tab, kind: "blocked" };
-  }
+    .catch(() => ({ tab, kind: "blocked" }));
+  return finish(await Promise.race([attempt, timeout]), total);
+}
+
+function finish(result, total) {
+  done += 1;
+  statusEl.textContent = `Measured ${done} of ${total} tabs…`;
+  return result;
 }
 
 function mb(bytes) {
@@ -59,6 +71,9 @@ function row(r, isTop) {
   } else if (r.kind === "asleep") {
     size.textContent = "0 MB";
     meta.textContent = "Asleep, using almost nothing";
+  } else if (r.kind === "busy") {
+    size.textContent = "?";
+    meta.textContent = "Busy, didn't answer in time. Scan again in a moment";
   } else {
     size.textContent = "—";
     meta.textContent = "Chrome does not let extensions measure this page";
@@ -87,10 +102,11 @@ async function scan() {
   totalEl.hidden = true;
 
   const tabs = await chrome.tabs.query({});
+  done = 0;
   statusEl.textContent = `Measuring ${tabs.length} tabs…`;
 
-  const results = await Promise.all(tabs.map(measure));
-  const rank = (r) => (r.kind === "ok" ? r.heap ?? 0 : r.kind === "asleep" ? -1 : -2);
+  const results = await Promise.all(tabs.map((tab) => measure(tab, tabs.length)));
+  const rank = (r) => (r.kind === "ok" ? r.heap ?? 0 : r.kind === "busy" ? -1 : r.kind === "asleep" ? -2 : -3);
   results.sort((a, b) => rank(b) - rank(a));
 
   const measured = results.filter((r) => r.kind === "ok" && r.heap != null);
