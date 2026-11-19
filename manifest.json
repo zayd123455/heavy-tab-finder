@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Heavy Tab Finder",
+  "version": "0.1.0",
+  "description": "Ranks your open tabs by how much memory each page is using, so you know which one to close.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Which tab is slowing me down?",
+    "default_icon": "icon.png"
+  },
+  "icons": { "128": "icon.png" },
+  "permissions": ["scripting"],
+  "host_permissions": ["<all_urls>"]
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Heavy Tab Finder</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Heavy tabs</h1>
+    <button type="button" id="scan">Scan</button>
+  </header>
+
+  <p id="intro" class="muted">Measures how much memory each open tab is using and puts the heaviest at the top.</p>
+  <p id="status" class="muted" aria-live="polite"></p>
+  <p id="total" hidden></p>
+
+  <ol id="list"></ol>
+
+  <p class="foot muted">Estimates from inside each page, not Chrome's Task Manager.</p>
+
+  <script src="popup.js"></script>
+</body>
+</html>
