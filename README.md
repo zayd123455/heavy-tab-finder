@@ -3,7 +3,8 @@
 I wish my browser would tell me which tabs are slowing my laptop down when I am
 on any page with twenty tabs open.
 
-For me, with too many tabs and a laptop that gets slow and hot.
+For me, Zayd: I keep too many tabs open and my laptop gets slow and hot. I built
+it for myself, so the user test below was done by someone else, Naqib.
 
 **Live:** https://zayd123455.github.io/heavy-tab-finder/
 
