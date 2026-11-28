@@ -62,7 +62,30 @@ installed with Load unpacked, not on the folder I built in.
 
 ## User test
 
-<!-- who tried it, what they tried, where they got stuck, what I changed, and the commit -->
+**Who:** Naqib, a friend, on 27 November 2026. He had never used Heavy Tab
+Finder and installed it from this repo on his own laptop while I watched
+without helping.
+
+**What he tried:** he followed the install steps on the live page, then opened
+his usual tabs, scanned, and closed the heaviest ones: YouTube, Gmail and a
+couple of others. He said afterwards it was very useful and his computer felt
+faster.
+
+**Where he got stuck:** at the install. He followed the steps and said that is
+not how he usually adds extensions. He looked for it in the Chrome Web Store
+and found it weird that it was not there. The old steps never said why it was
+different, or where on `chrome://extensions` the switch and the button were.
+
+**What I changed:** the install steps on the live page and in this README now
+say first that it is not in the Chrome Web Store and is loaded as a developer
+extension, link the ZIP directly, name the folder it unzips to, and say where
+Developer mode and Load unpacked are. After the change he finished the install
+with no questions.
+Commit: [2a278c3](https://github.com/zayd123455/heavy-tab-finder/commit/2a278c3)
+
+**Heard but not changed yet:** he would like a different colour scheme for the
+popup. He did not see any "not measurable" rows, because none of his tabs were
+Chrome pages.
 
 ## The required question
 
