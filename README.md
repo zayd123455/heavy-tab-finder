@@ -31,10 +31,18 @@ an extension read the real CPU or memory of a tab the way its Task Manager does.
 
 ## Install
 
-1. Code, then Download ZIP, and unzip it
-2. Open `chrome://extensions` and turn on Developer mode
-3. Click Load unpacked and pick the folder that holds `manifest.json`
-4. Pin the extension, open a few tabs, click it and press Scan
+This is not in the Chrome Web Store, so there is no "Add to Chrome" button. You
+load it yourself as a developer extension. It takes about a minute, and you can
+remove it any time from `chrome://extensions`.
+
+1. [Download the ZIP](https://github.com/zayd123455/heavy-tab-finder/archive/refs/heads/main.zip)
+   and double-click it to unzip. You get a folder called `heavy-tab-finder-main`.
+2. Type `chrome://extensions` in the address bar and turn on **Developer mode**
+   with the switch at the top right.
+3. Click **Load unpacked** at the top left and choose the `heavy-tab-finder-main`
+   folder itself, not a file inside it.
+4. Click the puzzle-piece icon next to the address bar and pin Heavy Tab Finder.
+   Open a few tabs, click its icon, and press Scan.
 
 ## Tests
 

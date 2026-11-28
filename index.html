@@ -38,6 +38,7 @@
     .muted { color: var(--muted); }
     p + p { margin-top: 12px; }
     ol { padding-left: 1.3em; display: grid; gap: 8px; }
+    .heads-up { background: var(--surface); border: 1px solid var(--edge); border-left: 3px solid var(--ok); border-radius: 8px; padding: 14px 16px; margin-bottom: 16px; }
     code { font: 15px ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface); border: 1px solid var(--edge); border-radius: 4px; padding: 1px 6px; }
     a { color: var(--ok); }
     .sample { list-style: none; padding: 0; display: grid; gap: 6px; margin-top: 16px; }
@@ -69,11 +70,12 @@
     <p class="muted" style="margin-top: 10px; font-size: 14px;">A real scan of 20 tabs.</p>
 
     <h2>Install</h2>
+    <p class="heads-up">This is not how you usually add an extension. Heavy Tab Finder is not in the Chrome Web Store, so there is no "Add to Chrome" button. You load it yourself as a developer extension instead. It takes about a minute, and you can remove it any time from <code>chrome://extensions</code>.</p>
     <ol>
-      <li>On the <a href="https://github.com/zayd123455/heavy-tab-finder">GitHub repo</a>, click Code, then Download ZIP, and unzip it</li>
-      <li>Open <code>chrome://extensions</code> and turn on Developer mode, top right</li>
-      <li>Click Load unpacked and pick the folder that holds <code>manifest.json</code></li>
-      <li>Pin the extension, open a few tabs, click it and press Scan</li>
+      <li><a href="https://github.com/zayd123455/heavy-tab-finder/archive/refs/heads/main.zip">Download the ZIP</a> and double-click it to unzip. You get a folder called <code>heavy-tab-finder-main</code>.</li>
+      <li>Type <code>chrome://extensions</code> in the address bar and press Enter. Turn on <strong>Developer mode</strong> with the switch at the top right.</li>
+      <li>Click <strong>Load unpacked</strong> at the top left and choose the <code>heavy-tab-finder-main</code> folder. Open the folder itself, not a file inside it.</li>
+      <li>Click the puzzle-piece icon next to the address bar and pin Heavy Tab Finder. Open a few tabs, click its icon, and press Scan.</li>
     </ol>
 
     <h2>What it can see</h2>
